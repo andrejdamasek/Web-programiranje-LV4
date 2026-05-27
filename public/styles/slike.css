@@ -1,0 +1,238 @@
+/* ============================================================
+   STYLE_SLIKE.CSS 
+   ============================================================ */
+
+/* 1. Osiguraj da varijable postoje ako nisu u glavnom CSS-u */
+:root {
+    --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    --color-accent: #16abcd;
+    --color-border: rgba(255, 255, 255, 0.2);
+    --font-heading: 'Arial', sans-serif;
+
+
+    --color-bg: #141414;           /* Netflix crna */
+    --color-card: #181818;         /* Nešto svjetlija crna za kartice */
+    --color-accent: rgb(22, 10, 186);       /* Plava */
+    --color-accent-hover: #150397; /* Tamnija plava za hover */
+    --color-text: #FFFFFF;         /* Čista bijela */
+    --color-text-muted: #B3B3B3;   /* Siva za opise */
+    --color-border: #2a2a2a;       /* Vrlo tamni obrubi */
+    
+    /* Tipografija */
+    --font-heading: 'Bebas Neue', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+
+.galerija {
+    display: grid;
+    /* Smanji minmax na 200px ili 220px, jer su posteri uži od klasičnih slika */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 30px; 
+    padding: 40px 0;
+}
+
+/* Glavni kontejner kartice */
+.gallery-item {
+    position: relative;
+    border-radius: 8px; /* Malo veći radius za moderniji izgled */
+    cursor: pointer;
+    transition: var(--transition);
+    overflow: hidden; 
+    border: 1px solid var(--color-border);
+    background: #000;
+    /* Postavljamo visinu kontejnera kroz aspect-ratio */
+    aspect-ratio: 2 / 3; 
+}
+
+/* Slika unutar kartice */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    /* KLJUČNO: Mora biti 2/3 za filmski poster */
+    aspect-ratio: 2 / 3; 
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.image-meta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    background: linear-gradient(0deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.25) 60%, transparent 100%);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.gallery-item:hover .image-meta {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.galerija img {
+    width: 100%;
+    /* Definiše filmski poster proporciju (2 širina, 3 visina) */
+    aspect-ratio: 2 / 3; 
+    
+    /* Ovo je KLJUČNO: slika će popuniti prostor bez rastezanja (crop-ovaće višak) */
+    object-fit: cover; 
+    
+    border-radius: 8px; /* Zaobljeni ćoškovi kao na Netflixu */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+/* NETFLIX ZOOM EFEKT NA HOVER */
+.gallery-item:hover {
+    transform: scale(1.05); /* Smanjeno s 1.08 na 1.05 radi stabilnosti */
+    z-index: 5; 
+    box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+    border-color: var(--color-accent);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Preklopni sloj (overlay) na hover */
+.gallery-item::after {
+    content: "Pogledaj";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(to top, rgba(35, 9, 140, 0.7) 0%, transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: white;
+    text-transform: uppercase;
+    pointer-events: none; /* Da ne smeta kliku na link ispod */
+}
+
+
+.gallery-item:hover::after { opacity: 1; }
+
+/* ============================================================
+   CSS-ONLY LIGHTBOX (Popravljena logika prikazivanja)
+   ============================================================ */
+.lightbox {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.92);
+    display: none; /* Skriveno dok se ne aktivira :target */
+    z-index: 9999; /* Mora biti najveći na stranici */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+/* Prikazivanje kad je ID u URL-u */
+.lightbox:target { 
+    display: flex; 
+}
+
+/* DODANO: Overlay za zatvaranje klikom sa strane */
+.lightbox-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    cursor: zoom-out;
+}
+
+.lightbox-content {
+    max-width: 85%;
+    max-height: 85vh;
+    position: relative;
+    animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 10000; /* Iznad overlay-a */
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 85vh;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+/* Gumb za zatvaranje */
+.close-btn {
+    position: absolute;
+    top: -40px; right: 0;
+    color: #fff;
+    opacity: 0.7;
+    text-decoration: none;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: var(--transition);
+}
+
+.close-btn:hover { 
+    opacity: 1;
+    color: var(--color-accent);
+}
+
+
+/* ============================================================
+   STAR RATING
+============================================================ */
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 0 4px;
+}
+
+.star-rating input[type="radio"] {
+  display: none;
+}
+
+.star-rating label {
+  font-size: 1.4rem;
+  color: #555;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* Oznaći odabranu i sve prethodne zvjezdice (row-reverse trick) */
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+  color: #f5c518; /* IMDb žuta */
+}
+
+.avg-rating {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  padding-bottom: 8px;
+}
+
+.avg-rating span.stars-display {
+  color: #f5c518;
+  letter-spacing: 1px;
+}
+
+/* Disabled stanje za neprijavljene korisnike */
+.star-rating.disabled label {
+  cursor: not-allowed;
+  color: #333;
+}

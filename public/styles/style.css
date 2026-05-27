@@ -1,0 +1,547 @@
+/* ============================================================
+   GOOGLE FONTS
+   Uvozimo Bebas Neue za naslove (Netflix stil)
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700&display=swap');
+
+/* ============================================================
+   CSS VARIJABLE - Netflix Premium Vibe
+   ============================================================ */
+:root {
+    --color-bg: #141414;           /* Netflix crna */
+    --color-card: #181818;         /* Nešto svjetlija crna za kartice */
+    --color-accent: rgb(22, 10, 186);       /* Plava */
+    --color-accent-hover: #150397; /* Tamnija plava za hover */
+    --color-text: #FFFFFF;         /* Čista bijela */
+    --color-text-muted: #B3B3B3;   /* Siva za opise */
+    --color-border: #2a2a2a;       /* Vrlo tamni obrubi */
+    
+    /* Tipografija */
+    --font-heading: 'Bebas Neue', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+    
+    /* Ostalo */
+    --max-width: 2000px;
+    --transition: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    --shadow-card: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+/* ============================================================
+   OSNOVNI RESET I ANIMACIJE
+   ============================================================ */
+
+/*  svaki put kada refresham stranicu, elementi na toj stranici ce se kao podizati prema gore?? */
+/*  bez toga stranica je staticna
+    primjenjume na grid
+*/
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden; 
+    /* jako dobro za mobitele*/
+    /* Sprječava vodoravno skrolanje tj. nema one vodoravne trake dolje, ako slucajno prede velicinu*/
+}
+
+/* Naslovi - Bebas Neue */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+    font-weight: 400; /* Bebas Neue nema težine */
+    margin-bottom: 15px;
+}
+
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.8rem; color: var(--color-text-muted); }
+
+/* ============================================================
+   HEADER & NAVIGACIJA
+   ============================================================ */
+.site-header {
+    /* Slojeviti gradijent za premium osjećaj */
+    background: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0) 100%);
+    padding: 1.5rem 4%;
+    position: sticky; /*ostaje kada skrollamo*/
+    top: 0;
+    z-index: 1000;
+}
+
+/*centriranje sadrzaja UNUTAR zaglavlja*/
+.header-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    color: var(--color-accent);
+    font-size: 2.5rem;
+    margin: 0;
+    line-height: 1;
+}
+
+/* Navigacija - Flexbox */
+.main-nav {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 10px 4%;
+}
+
+.nav-menu {
+    display: flex; /* SLAZE IH JEDAN DO DRUGOG*/
+    list-style: none;
+    gap: 30px;
+    justify-content: center;
+}
+
+.nav-menu a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: var(--transition);
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* Hover linija ispod linka */
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background-color: var(--color-accent);
+    transition: var(--transition);
+}
+
+.nav-menu a:hover::after { width: 100%; } /*VRACA LINIJU NA NULU*/
+.nav-menu a:hover { color: var(--color-accent); }
+
+/* ============================================================
+   RESPONZIVNI GRID SUSTAV
+   Desktop: 2 stupca (2/3 + 1/3), Mobile: 1 stupac
+   ============================================================ */
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /*TEHNICKI TRI STUPCA, ALI PRVI JE KAO NJIH DVOJE, PA JE DVA*/
+    gap: 40px;
+    padding: 40px 4%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    animation: fadeInUp 0.8s ease-out; /* animacija pojavljivanja cijelog grida */
+}
+
+/* Prilagodba za tablete/mobitele */
+/*RESPONZIVNOST - primijeni ako je ekran uzi od 900 piksela*/
+@media (max-width: 900px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .site-header .header-inner { flex-direction: column; gap: 15px; }
+}
+
+/* ============================================================
+   KARTICE (Sekcije)
+   ============================================================ */
+section, aside, article {
+    background: var(--color-card);
+    padding: 30px;
+    border-radius: 4px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border); /* Suptilan obrub */
+}
+
+/* ============================================================
+   TABLICA KLASIKA
+   ============================================================ */
+.table-container { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: rgba(0,0,0,0.2);
+}
+
+
+
+th {
+    text-align: left;
+    padding: 15px;
+    color: var(--color-accent);
+    border-bottom: 2px solid var(--color-border);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/*REDAK*/
+td {
+    padding: 15px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.95rem;
+    color: var(--color-text);
+    transition: var(--transition);
+}
+
+/* Hover efekt na redovima */
+tr:hover td {
+    background: rgba(255,255,255,0.05);
+}
+
+/* Crvena linija s lijeve strane na hover */
+tr td:first-child {
+    border-left: 3px solid transparent;
+}
+
+tr:hover td:first-child {
+    border-left-color: var(--color-accent);
+}
+
+/* Stilizirane značajke žanrova (badges) */
+.genre-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--color-text-muted);
+}
+
+.genre-tag.drama { border-color: var(--color-accent); color: rgb(38, 29, 164); }
+.genre-tag.crime { border-color: #ffd700; color: #ffd700; } 
+.genre-tag.animation { border-color: #0dff00; color: #44ff00; } 
+.genre-tag.romance { border-color: #ff00bf; color: #ff00bf; } 
+
+/* ============================================================
+   GUMBOVI (CTA)
+   ============================================================ */
+.cta-btn {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: white;
+    padding: 12px 28px;
+    margin-bottom: 30px;
+    text-decoration: none;
+    border-radius: 2px;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(45, 93, 196, 0.3);
+}
+
+.cta-btn:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 6px 15px rgba(50, 56, 222, 0.5);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+    text-align: center;
+    padding: 60px 4%;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.site-footer p { margin-bottom: 10px; }
+
+@media (max-width: 768px) {
+    /* smanjujem font i padding u tablici */
+    th {
+        padding: 10px 8px; /* manji razmak */
+        font-size: 0.85rem;  /* smanjen font naslova */
+        letter-spacing: 0.5px;
+    }
+
+    td {
+        padding: 10px 8px; /* manji razmak u ćelijama */
+        font-size: 0.8rem;   /* smanjen font sadržaja */
+    }
+}
+
+.filters-section {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border: 1px solid #333;
+}
+
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+input[type="range"],
+input[type="radio"] {
+    accent-color: #16abcd; /* Možeš koristiti 'blue' ili HEX kod */
+}
+
+.filter-group label {
+    font-weight: bold;
+    color: #eee;
+}
+
+input[type="text"] {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #444;
+    background: #222;
+    color: white;
+}
+
+.radio-group {
+    display: flex;
+    gap: 10px;
+    color: #ccc;
+}
+
+.cta-btn-filter {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(17, 10, 230, 0.3);
+}
+
+
+.cta-btn-filter:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 6px 15px rgba(50, 56, 222, 0.5);
+}
+
+
+
+/* Stil za Sidebar košaricu */
+#kosarica-sidebar {
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+    background: #1a1a1a;
+    /* border: 1px solid #ffd700; */
+    padding: 15px;
+    border-radius: 8px;
+    color: white;
+    min-width: 250px;
+}
+
+.kosarica-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding: 10px 0;
+    list-style: none;
+}
+
+.btn-ukloni {
+    background: #c50c0c;
+    color: white;
+    border: none;
+    font-weight: bold;
+    border-radius: 3px;
+    cursor: pointer;
+    padding: 2px 6px;
+}
+
+.btn-dodaj {
+    background: #ffffff;
+    color: black;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    /* font-family: 'Bebas Neue'; */
+    font-family: 'Roboto';
+}
+
+.btn-dodaj:hover {
+    background: #fff;
+}
+
+.btn-heart {
+    background: transparent;
+    color: #ff6b9d;
+    border: 1px solid rgba(255, 107, 157, 0.45);
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    transition: var(--transition);
+}
+
+.btn-heart:hover {
+    background: rgba(255, 107, 157, 0.12);
+    transform: translateY(-2px);
+}
+
+.btn-heart.active {
+    background: #ff6b9d;
+    color: white;
+    border-color: #ff6b9d;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px; /* Glavni sadržaj i desna košarica */
+    gap: 20px;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.image-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.image-meta {
+    padding: 18px 18px 22px;
+    display: grid;
+    gap: 12px;
+}
+
+.rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.rating-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffd700;
+}
+
+.rating-stars.static {
+    display: inline-flex;
+    gap: 2px;
+    font-size: 1rem;
+    color: rgba(255, 215, 0, 0.3);
+}
+
+.rating-stars.static .star.active {
+    color: #ffd700;
+}
+
+.rating-count {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.rating-form {
+    display: grid;
+    gap: 12px;
+}
+
+.rating-blocked {
+    padding: 14px 16px;
+    background: #1f1f1f;
+    color: var(--color-text-muted);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+}
+
+.rating-input {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.rating-input input {
+    display: none;
+}
+
+.rating-input label {
+    cursor: pointer;
+    font-size: 1.8rem;
+    color: rgba(255, 255, 255, 0.3);
+    transition: color 0.2s ease;
+}
+
+.rating-input input:checked ~ label,
+.rating-input label:hover,
+.rating-input label:hover ~ label {
+    color: #ffd700;
+}
+
+.btn-submit-rating {
+    width: fit-content;
+    background: #ffd700;
+    color: #111;
+    padding: 10px 18px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-submit-rating:hover {
+    transform: translateY(-2px);
+    background: #f1c40f;
+}
+
+.alert.success {
+    background: #16351f;
+    color: #c8f5d2;
+    border: 1px solid #236a3a;
+}
+
+.alert.error {
+    background: #3b1111;
+    color: #ffd6d6;
+    border: 1px solid #7a2626;
+}
